@@ -24,6 +24,5 @@ Build (from the unpacked packages):
     gcc -I<faest_128f dir> -I<faest_128f dir>/sha3 -DNDEBUG -DFAEST_EXPORT= faest_probe.c <dir>/utils.c <dir>/instances.c
     gcc sdith_probe.c
 
-The FAEST probe includes `check_extracted.inc`; rename
-`faest_check_extracted.inc` accordingly, or edit the include. The SDitH
-probe includes `extract_extracted.inc` likewise.
+Run both from `probe/`, where `check_extracted.inc` (FAEST) and
+`extract_extracted.inc` (SDitH) sit next to the probes.
