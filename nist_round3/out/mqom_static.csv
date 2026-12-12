@@ -1,0 +1,19 @@
+set,lambda,tau,log2N,w,index_bits_decoded,cipher_bits_tested(w-1),cipher_calls_per_trial,spec_rule tau*log2(N/2)+w,match
+mqom3_cat1_gf16_fast_ct,128,17,8,9,136,8,2,128,yes
+mqom3_cat1_gf16_fast_ot,128,17,8,9,136,8,2,128,yes
+mqom3_cat1_gf16_short_ct,128,12,11,8,132,7,2,128,yes
+mqom3_cat1_gf16_short_ot,128,12,11,8,132,7,2,128,yes
+mqom3_cat1_gf2_shorter_ct,128,10,12,18,120,17,2,128,yes
+mqom3_cat1_gf2_shorter_ot,128,10,13,8,130,7,2,128,yes
+mqom3_cat3_gf16_fast_ct,192,26,8,10,208,9,2,192,yes
+mqom3_cat3_gf16_fast_ot,192,26,8,10,208,9,2,192,yes
+mqom3_cat3_gf16_short_ct,192,18,11,12,198,11,2,192,yes
+mqom3_cat3_gf16_short_ot,192,19,11,2,209,1,2,192,yes
+mqom3_cat3_gf2_shorter_ct,192,16,12,16,192,15,2,192,yes
+mqom3_cat3_gf2_shorter_ot,192,17,12,5,204,4,2,192,yes
+mqom3_cat5_gf16_fast_ct,256,35,8,11,280,10,2,256,yes
+mqom3_cat5_gf16_fast_ot,256,36,8,4,288,3,2,256,yes
+mqom3_cat5_gf16_short_ct,256,25,11,6,275,5,2,256,yes
+mqom3_cat5_gf16_short_ot,256,25,11,6,275,5,2,256,yes
+mqom3_cat5_gf2_shorter_ct,256,22,12,14,264,13,2,256,yes
+mqom3_cat5_gf2_shorter_ot,256,22,12,14,264,13,2,256,yes

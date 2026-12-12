@@ -1,0 +1,13 @@
+set,lambda,kappa,tau,w,decoded,forced,overlap,free_in_xof_output,enforced,units_per_trial,note
+cat1_short,128,11,11,9,121,9,0,6,130,1 XOF,tau*kappa+w
+cat3_short,192,11,17,7,187,7,0,6,194,1 XOF,tau*kappa+w
+cat5_short,256,11,23,5,253,5,0,6,258,1 XOF,tau*kappa+w
+cat1_fast,128,7,18,4,126,4,0,6,130,1 XOF,tau*kappa+w
+cat3_fast,192,7,27,5,189,5,0,6,194,1 XOF,tau*kappa+w
+cat5_fast,256,7,36,6,252,6,0,6,258,1 XOF,tau*kappa+w
+cat1_short_cipherpow,128,11,11,9,121,8,0,7,129,2 cipher,w-1 bits on c0^c1, 2 cipher calls per trial (as spec; public SDitH-6)
+cat3_short_cipherpow,192,11,17,7,187,6,0,5,193,2 cipher,w-1 bits on c0^c1, 2 cipher calls per trial (as spec; public SDitH-6)
+cat5_short_cipherpow,256,11,23,5,253,4,0,3,257,2 cipher,w-1 bits on c0^c1, 2 cipher calls per trial (as spec; public SDitH-6)
+cat1_fast_cipherpow,128,7,17,11,119,10,0,1,129,2 cipher,w-1 bits on c0^c1, 2 cipher calls per trial (as spec; public SDitH-6)
+cat3_fast_cipherpow,192,7,26,12,182,11,0,2,193,2 cipher,w-1 bits on c0^c1, 2 cipher calls per trial (as spec; public SDitH-6)
+cat5_fast_cipherpow,256,7,36,6,252,5,0,4,257,2 cipher,w-1 bits on c0^c1, 2 cipher calls per trial (as spec; public SDitH-6)
