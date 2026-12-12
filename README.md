@@ -1,7 +1,7 @@
 # Challenge budgets of VOLE-in-the-head signatures
 
-Artifact for the paper "Where the log2 d Goes: Soundness Claims, Work Claims
-and the Challenge Budgets of VOLE-in-the-Head Signatures" by Bhabani Sankar
+Artifact for the paper "The Degree Term in the Final Challenge of
+VOLE-in-the-Head Signatures: Soundness Claims and Work Claims" by Bhabani Sankar
 Das (Cryptology ePrint Archive, Paper 2026/XXXX).
 
 **In one paragraph.** A VOLE-in-the-head signature ends with a Fiat-Shamir
@@ -9,8 +9,8 @@ challenge that does two jobs: it selects the opened commitments, and it is
 the point where the verifier evaluates a degree-d polynomial check. A prover
 with a false witness can choose its proof so that the check passes at d
 challenge values of its choice, so each hash query succeeds with probability
-d / 2^b when the verifier enforces b challenge bits; the paper proves that
-no forger does better. FAEST sets b = lambda and accepts the loss because a
+d / 2^b when the verifier enforces b challenge bits; no final-round forger does
+better. FAEST sets b = lambda and accepts the loss because a
 hash call costs more than one evaluation of its one-way function. That is a
 work claim. Seven signature candidates in the NGCC programme end up with
 b = lambda. Six of them state or prove a soundness bound, and b = lambda
@@ -110,7 +110,7 @@ The full write-up is published as
 ```bibtex
 @misc{cryptoeprint:2026/XXXX,
       author = {Bhabani Sankar Das},
-      title = {Where the $\log_2 d$ Goes: Soundness Claims, Work Claims and the Challenge Budgets of {VOLE}-in-the-Head Signatures},
+      title = {The Degree Term in the Final Challenge of {VOLE}-in-the-Head Signatures: Soundness Claims and Work Claims},
       howpublished = {Cryptology {ePrint} Archive, Paper 2026/XXXX},
       year = {2026},
       url = {https://eprint.iacr.org/2026/XXXX}
