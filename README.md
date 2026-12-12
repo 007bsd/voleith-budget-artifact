@@ -1,88 +1,130 @@
-# voleith-budget-artifact
+# Challenge budgets of VOLE-in-the-head signatures
 
-Reproduction material for the paper *The Missing log2 d: Challenge Budgets of
-VOLE-in-the-Head Signatures and the Accounting of Security Levels*
-(Bhabani Sankar Das, 2026).
+Artifact for the paper "The Missing log2 d: Challenge Budgets of
+VOLE-in-the-Head Signatures and the Accounting of Security Levels" by
+Bhabani Sankar Das (Cryptology ePrint Archive, Paper 2026/XXXX).
 
-A prover with a false witness can plant d accepting values of the final
-Fiat-Shamir challenge in a degree-d QuickSilver check, so a forgery costs
-2^b / d hash calls when the verifier checks b challenge bits. The NGCC round-1
-candidates listed below set b = lambda.
+**In one paragraph.** A VOLE-in-the-head signature ends with a Fiat-Shamir
+challenge that does two jobs: it selects the opened commitments, and it is
+the point where the verifier evaluates a degree-d polynomial check. A prover
+with a false witness can choose its proof so that the check passes at d
+challenge values of its choice, which makes a forgery cost 2^b / d hash
+calls when the verifier checks b challenge bits. FAEST sets b = lambda,
+prints the loss, and accepts it because a hash call costs more than one
+evaluation of its one-way function. Seven signature candidates in the NGCC
+programme end up with b = lambda. When the forgery is counted in hash calls,
+as the independent ngcc.dev evaluation counts it, 40 of their 55 parameter
+sets fall 1 to 2.58 bits below target. When each trial is charged d or more
+units, none does. The paper classifies how the term is lost, lists the
+unaffected candidates, and argues that a parameter rule must name its
+accounting convention.
 
-## budget.py
+## Results at a glance
 
-Python 3 standard library only:
+Each ID links to its evidence card, which gives the rule, the degree, the
+cost and who ran what.
 
-    python3 budget.py
+| ID | Candidate | How the log2 d is lost | d | Cost at 256 | Sets below | ngcc.dev entry | How to check |
+|---|---|---|---|---|---|---|---|
+| [V1](evidence/instances.md#v1-sydo-sign-28) | SYDO (sign-28) | rule correct, not enforced in code | 4 | 2^254 | 4 of 6 | sign-28-1 | read card |
+| [V2](evidence/instances.md#v2-sigurd-sign-24) | Sigurd (sign-24) | auxiliary check of degree 6 | 6 | 2^253.42 | 2 of 3 | sign-24-8 | read card; ngcc-harness script |
+| [V3](evidence/instances.md#v3-resolved-alpha-sign-21) | ReSolveD-alpha (sign-21) | left out of the rule | 2 | 2^255 | 6 of 8 | sign-21-9 | **run it** |
+| [V4](evidence/instances.md#v4-lynxer-sign-14) | Lynxer (sign-14) | left out of the rule | 2 | 2^255 | 6 of 8 | sign-14-9 | **run it** |
+| [V5](evidence/instances.md#v5-galas-sign-12) | Galas (sign-12) | left out of the rule | 3 | 2^254.42 | 6 of 8 | sign-12-9 | **run it** |
+| [V6](evidence/instances.md#v6-greatwall-sign-13) | GreatWall (sign-13) | left out of the rule | 2 | 2^255 | 6 of 8 | sign-13-9 | **run it** |
+| [V7](evidence/instances.md#v7-chinith-family-sign-05) | Chinith family (sign-05) | accounted in gates | 3 | 2^254.42 | 10 of 14 | sign-05-9 | read card; ngcc-harness script |
+| [4 entries](evidence/immune.md) | Tins, Qing Luan, TRINE, all 160-bit sets | | | | 0 | | read list |
 
-The output is recorded in `budget_output.txt`. It has four parts:
+The number of sets below target depends only on the accounting convention.
+Counting hash calls against 2^lambda, 40 of 55 are below, and the shortfall
+remains under (t, eps) bit security. Against mean key search, 2^(lambda-1),
+20 are below. With each trial charged c = d units, none is. Most of these
+candidates already have cheaper breaks recorded on ngcc.dev, so this
+shortfall is rarely the binding attack. For six of the seven it is a
+property of the parameter rule; in SYDO it is in the code. The fix
+b >= lambda + ceil(log2 d_max), already proposed in sign-28-1 and sign-05-9,
+removes it under every convention.
 
-- Part 1: per parameter set (55 sets, 7 candidates), the checked challenge bits b,
-  the degree d, log2 of the forgery cost and the shortfall against the NGCC target.
-- Part 1b: the number of sets below target when counting hash calls (40 of 55),
-  against mean key search (20) and with each trial charged c = d units (0).
-- Part 2: the per-trial cost c that closes the shortfall.
-- Part 3: a toy check over GF(65537). With planted coefficients exactly the d
-  chosen values are accepted, for d in {2, 3, 4, 6}.
+## Reproduce
 
-Parameter values are the shipped constants of the frozen round-1 packages in
-[ngcc-harness](https://github.com/ngcc-dev/ngcc-harness), commit `3fbf5a27`.
+Needs a C compiler and Python 3. Tested with GCC 13.3, x86-64,
+Ubuntu 24.04. From the root of this repository:
 
-## harness/
+    git clone https://github.com/ngcc-dev/ngcc-harness
+    git -C ngcc-harness checkout 3fbf5a2788c055b7348c7b4784c60d55b1d69f9a
+    sh reproduce/run_all.sh ngcc-harness
 
-These root-planting checks run against the submitted reference code. Each one
-evaluates only the verifier's post-hash identity at chosen challenge values. No
-hash search, grinding or signature is involved, so the 2^(lambda-1) forgery
-itself is not run.
+The script builds each harness against the unmodified reference code of the
+candidate, in a temporary directory outside the checkout. It prints
+`PASS <name>` when the output is byte-identical to the recorded
+`expected*.txt`, and exits 0 only if everything matched. All runs are
+deterministic. Every check except GreatWall-512s was re-run through these
+scripts or matched byte for byte before publication; the 512s file is the
+recorded run. A full run takes about an hour on one core, most of it spent
+in the bit-serial GF(2^512) field code of GreatWall-512s and in Galas.
 
-The output files are the recorded runs and are kept verbatim. "T3" in their
-RESULT lines is our working label for the planted-root prediction, Observation 1
-in the paper.
+| Check | Command | Time | Expected |
+|---|---|---|---|
+| Cost of every set (no build) | `python3 reproduce/budget/budget.py` | < 1 s | [expected.txt](reproduce/budget/expected.txt) |
+| ReSolveD-alpha, 8 sets, plus GF(2^16) model | `sh reproduce/resolved/build.sh ngcc-harness` | < 1 min | [expected.txt](reproduce/resolved/expected.txt) |
+| Lynxer-256s | `sh reproduce/lynxer/build.sh ngcc-harness` | a few min | [expected.txt](reproduce/lynxer/expected.txt) |
+| Galas-256S | `sh reproduce/galas/build.sh ngcc-harness` | about 13 min | [expected.txt](reproduce/galas/expected.txt) |
+| GreatWall 128s, 256s, 512s | `sh reproduce/greatwall/build.sh ngcc-harness [128 256 512]` | 1.5 min (128s), about 17 min (256s), longest (512s) | [expected_128s.txt](reproduce/greatwall/expected_128s.txt) |
 
-| Directory | Candidate | Recorded result |
-|---|---|---|
-| `lynxer/` | Lynxer-256s (sign-14) | False witness, planted: accepted at both chosen values, 0/4096 others. Honest prover output for the false witness: 0/64. |
-| `galas/` | Galas-256S (sign-12) | Planted: accepted at all three chosen values, 0/256 others. |
-| `greatwall/` | GreatWall 128s, 256s, 512s (sign-13) | Planted: accepted at both chosen values, 0/4096 others (0/256 at 512s). A one-root negative control is included. |
-| `resolved/` | ReSolveD-alpha, all 8 sets (sign-21) | Planted: accepted at both roots, 0/200000 random admissible values. A degree-1 control accepts one value only. |
+Each harness evaluates only the verifier's post-hash identity at chosen
+challenge values. It runs no hash search, no grinding and produces no
+signature, so the 2^(lambda-1) forgery itself is not run. A run passes when
+a false witness with planted coefficients is accepted at exactly the d
+chosen values and at none of the random admissible ones, and the controls
+behave as stated in the evidence card. "T3" in the RESULT lines is our
+working label for the planted-root prediction (Observation 1 in the paper).
 
-### Building
+## What is where
 
-The original build scripts were not kept. What follows describes what each
-harness links. These steps have not been re-tested as written.
+| Paper | File |
+|---|---|
+| Table 1 and Section 4 (instances) | [evidence/instances.md](evidence/instances.md) |
+| Table 2 and Section 5 (not affected) | [evidence/immune.md](evidence/immune.md) |
+| Section 6 (the three conventions: 40, 20, 0 of 55) | [data/sets.csv](data/sets.csv), [reproduce/budget/](reproduce/budget/) |
+| Section 7 (method, unchecked items) | [evidence/method.md](evidence/method.md) |
+| Section 4.1 and Appendix A (code runs) | [reproduce/](reproduce/) |
 
-- `lynxer/qs_roots_lynxer256s.c`: compile together with the unmodified sources
-  of `sign-14/Implementations/Reference_Implementation/Lynxer-256s` (all `.c`
-  files except the KAT driver), using `-DXOF_PSEUDO` (the submission default)
-  and `-I` pointing at that directory.
-- `galas/qs_roots_galas.c`: a single translation unit that `#include`s
-  `../ngcc/SIG_AlgorithmInstance.c` of the Galas-256S reference set. Place it in
-  a sibling directory of that set's `ngcc/` folder and compile it with the
-  set's other sources.
-- `greatwall/qs_roots_greatwall.c`: compile with the unmodified reference
-  sources of one GreatWall parameter set (its `config.h` fixes lambda and
-  w_grind). A plain OS randomness source can stand in for the DRNG wrapper,
-  which this path never calls. For 512s use `-DNOTHER=256`, because
-  bit-serial GF(2^512) is slow. `gf_check.py <lambda> < qs_roots_<set>_output.txt`
-  is an independent pure-Python check that the printed g(Delta) samples lie on
-  a quadratic with a nonzero leading coefficient.
-- `resolved/harness.c`: compile per set with
-  `-DPID=RESOLVED_ALPHA_256S -DBITS=256 -I<set dir>`, linking the set's
-  `fields.c`, `instances.c` and `utils.c`. It includes `extracted.h`, which
-  holds verbatim copies of the `static` functions `quicksilver_degree` and
-  `check_challenge_3` from that set's `voleith_impl.c` (lines 18 and 258 at the
-  commit above). `repro_scaled.py` is an independent exhaustive model over
-  GF(2^16), and needs no build.
+```
+README.md               start here
+data/sets.csv           one row per parameter set (55): b, d, cost, target, below under each convention
+evidence/               what was read: one card per candidate, the unaffected list, the method
+reproduce/              what can be run: budget.py, four harnesses, build.sh, expected outputs
+LICENSE                 MIT for code, CC BY 4.0 for data and text
+```
 
-## Related reproducers
+`data/sets.csv` is generated by `python3 reproduce/budget/budget.py --csv`.
+Its columns are `candidate, set, ngcc_entry, loss_mode, checked_bits_b,
+degree_d, log2_cost_hash_calls, ngcc_target_bits, shortfall_bits,
+below_hash_calls, below_mean_key_search, below_c_eq_d`. The last three are
+0/1 flags whose column sums are 40, 20 and 0.
 
-The ngcc.dev evaluation's own scripts for Sigurd and Chinith are in
-ngcc-harness: `sign-24/reproduce_regularity_planting.sh` and
-`sign-05/reproduce_chall3_degree.sh`.
+## Citation
 
-## Disclosure
+The full write-up is published as
+[Cryptology ePrint Archive, Paper 2026/XXXX](https://eprint.iacr.org/2026/XXXX).
 
-The NGCC evaluation is public by design, and the findings here are recorded on
-ngcc.dev (entries sign-28-1, 24-8, 21-9, 14-9, 12-9, 13-9 and 05-9). This
-material was prepared with AI assistance (Anthropic's Claude) and checked by
-the author.
+```bibtex
+@misc{cryptoeprint:2026/XXXX,
+      author = {Bhabani Sankar Das},
+      title = {The Missing $\log_2 d$: Challenge Budgets of {VOLE}-in-the-Head Signatures and the Accounting of Security Levels},
+      howpublished = {Cryptology {ePrint} Archive, Paper 2026/XXXX},
+      year = {2026},
+      url = {https://eprint.iacr.org/2026/XXXX}
+}
+```
+
+## AI disclosure
+
+The write-up was prepared with AI writing assistance (Anthropic's Claude),
+which was also used to run the literature and code searches and to write
+the harnesses under the author's direction. All results and claims were
+verified by the author.
+
+## License
+
+Code: MIT. Data and text: CC BY 4.0.

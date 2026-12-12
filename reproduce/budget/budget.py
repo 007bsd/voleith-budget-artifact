@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Challenge budget vs. polynomial-check degree for the NGCC round-1 VOLE-in-the-head
 signatures. Python 3 standard library only.
+`python3 budget.py` prints Parts 1-3; `python3 budget.py --csv` prints one row per set.
 
 Part 1: per parameter set, the bits that decide the final Fiat-Shamir challenge
         (Sum k decoded index bits + w_grind checked zero bits), the degree d of the
@@ -64,6 +65,25 @@ def rows():
         for (n, bits, d, claim) in sets:
             yield cand, n, bits, d, claim
 
+ENTRY = {  # candidate: (ngcc.dev entry, loss mode as classified in the paper)
+    'sign-28 SYDO': ('sign-28-1', 'not enforced'),
+    'sign-24 Sigurd (regularity)': ('sign-24-8', 'auxiliary check'),
+    'sign-21 ReSolveD-alpha': ('sign-21-9', 'omitted'),
+    'sign-14 Lynxer': ('sign-14-9', 'omitted'),
+    'sign-12 Galas': ('sign-12-9', 'omitted'),
+    'sign-13 GreatWall': ('sign-13-9', 'omitted'),
+    'sign-05 Chinith': ('sign-05-9', 'other unit'),
+}
+
+def csv():
+    print('candidate,set,ngcc_entry,loss_mode,checked_bits_b,degree_d,log2_cost_hash_calls,'
+          'ngcc_target_bits,shortfall_bits,below_hash_calls,below_mean_key_search,below_c_eq_d')
+    for cand, n, bits, d, claim in rows():
+        cost = bits - math.log2(d)
+        e, mode = ENTRY[cand]
+        print('%s,%s,%s,%s,%d,%d,%.2f,%d,%.2f,%d,%d,%d' % (cand, n, e, mode, bits, d, cost, claim,
+              max(0.0, claim - cost), cost < claim, cost < claim - 1, bits < claim))
+
 def main():
     print('Part 1: generic forgery cost in final-challenge hash calls')
     print('candidate | set | challenge bits | d | log2 cost | claim | shortfall')
@@ -110,4 +130,5 @@ def main():
               'without planting (lower coefficients left as committed) = %d' % (d, len(acc), sorted(acc) == sorted(z), len(rnd)))
 
 if __name__ == '__main__':
-    main()
+    import sys
+    csv() if sys.argv[1:] == ['--csv'] else main()

@@ -4,4 +4,3 @@ control false witness with the honest proof: identity holds at 0/32 random Delta
 planted roots: identity holds at z1=1 z2=1 z3=1
 planted (qs_proof, qs_check*) for a false witness: identity holds at z1=1 z2=1 z3=1, at 0/256 other admissible Delta
 RESULT: three accepting Delta values for a false witness (d=3)
-exit 0
