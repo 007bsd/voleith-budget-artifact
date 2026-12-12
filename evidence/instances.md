@@ -27,6 +27,7 @@ Contents
 ### V1 SYDO, sign-28
 
 - **Paper:** Section 4.2
+- **Claim type:** soundness, stated (rule with the log2 d term)
 - **Loss mode:** correct rule, not enforced in code
 - **Rule:** the specification requires tau log2 N - log2 d + w_grind >= lambda
   with d = 4, and takes equality
@@ -44,6 +45,7 @@ Contents
 ### V2 Sigurd, sign-24
 
 - **Paper:** Section 4.3
+- **Claim type:** soundness, proved (Lemma 5.2, Theorem 8.2)
 - **Loss mode:** auxiliary check of higher degree
 - **Rule:** the block-regularity check has degree B = 6 in
   Delta in F_{2^(iota tau)}. Lemma 5.2 gives soundness error (B+1)/2^(iota tau),
@@ -61,6 +63,7 @@ Contents
 ### V3 ReSolveD-alpha, sign-21
 
 - **Paper:** Section 4.1
+- **Claim type:** soundness, stated (at least 2 lambda_q statistical bits)
 - **Loss mode:** left out of the rule
 - **Rule:** the FAEST band rule Sum k = lambda - w_grind, with no degree term.
   The decoder reads exactly lambda - w_grind bits and the grinding check reads
@@ -78,6 +81,7 @@ Contents
 ### V4 Lynxer, sign-14
 
 - **Paper:** Section 4.1
+- **Claim type:** soundness, stated (at least 2 lambda_q statistical bits)
 - **Loss mode:** left out of the rule. It ships the same parameter table as
   ReSolveD-alpha.
 - **b / d / cost:** 256 / 2 / 2^255
@@ -93,6 +97,7 @@ Contents
 ### V5 Galas, sign-12
 
 - **Paper:** Section 4.1
+- **Claim type:** soundness, proved (Sect. 9.7, 3/2^lambda)
 - **Loss mode:** left out of the rule. The specification prints the
   3/2^lambda Schwartz-Zippel term (Sect. 9.7, p. 38) without subtracting it
   from the budget.
@@ -107,6 +112,7 @@ Contents
 ### V6 GreatWall, sign-13
 
 - **Paper:** Section 4.1
+- **Claim type:** soundness, stated (eps_ks <= 2^-lambda)
 - **Loss mode:** left out of the rule. The specification claims knowledge
   soundness eps_ks <= 2^-lambda (Def. 2, p. 54; Section 6.6.3, ours).
 - **b / d / cost:** 256 / 2 / 2^255
@@ -122,7 +128,8 @@ Contents
 ### V7 Chinith family, sign-05
 
 - **Paper:** Section 4.4
-- **Loss mode:** accounted in another unit
+- **Claim type:** work, in gates (2^18 gates per call)
+- **Loss mode:** none; the term is kept and priced in gates
 - **Rule:** b = lambda_F (the field size), with d = 3 (d = 2 for SM4th-EM). The
   specification states the count, about 2^lambda_F / d trials, normalises it by
   2^18 gates per call and compares the result with 2^lambda (Sect. 9.2.3,

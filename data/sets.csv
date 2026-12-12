@@ -1,56 +1,56 @@
-candidate,set,ngcc_entry,loss_mode,checked_bits_b,degree_d,log2_cost_hash_calls,ngcc_target_bits,shortfall_bits,below_hash_calls,below_mean_key_search,below_c_eq_d
-sign-21 ReSolveD-alpha,160s,sign-21-9,omitted,160,2,159.00,128,0.00,0,0,0
-sign-21 ReSolveD-alpha,160f,sign-21-9,omitted,160,2,159.00,128,0.00,0,0,0
-sign-21 ReSolveD-alpha,256s,sign-21-9,omitted,256,2,255.00,256,1.00,1,0,0
-sign-21 ReSolveD-alpha,256f,sign-21-9,omitted,256,2,255.00,256,1.00,1,0,0
-sign-21 ReSolveD-alpha,384s,sign-21-9,omitted,384,2,383.00,384,1.00,1,0,0
-sign-21 ReSolveD-alpha,384f,sign-21-9,omitted,384,2,383.00,384,1.00,1,0,0
-sign-21 ReSolveD-alpha,512s,sign-21-9,omitted,512,2,511.00,512,1.00,1,0,0
-sign-21 ReSolveD-alpha,512f,sign-21-9,omitted,512,2,511.00,512,1.00,1,0,0
-sign-14 Lynxer,160s,sign-14-9,omitted,160,2,159.00,128,0.00,0,0,0
-sign-14 Lynxer,160f,sign-14-9,omitted,160,2,159.00,128,0.00,0,0,0
-sign-14 Lynxer,256s,sign-14-9,omitted,256,2,255.00,256,1.00,1,0,0
-sign-14 Lynxer,256f,sign-14-9,omitted,256,2,255.00,256,1.00,1,0,0
-sign-14 Lynxer,384s,sign-14-9,omitted,384,2,383.00,384,1.00,1,0,0
-sign-14 Lynxer,384f,sign-14-9,omitted,384,2,383.00,384,1.00,1,0,0
-sign-14 Lynxer,512s,sign-14-9,omitted,512,2,511.00,512,1.00,1,0,0
-sign-14 Lynxer,512f,sign-14-9,omitted,512,2,511.00,512,1.00,1,0,0
-sign-12 Galas,160S,sign-12-9,omitted,160,3,158.42,128,0.00,0,0,0
-sign-12 Galas,160F,sign-12-9,omitted,160,3,158.42,128,0.00,0,0,0
-sign-12 Galas,256S,sign-12-9,omitted,256,3,254.42,256,1.58,1,1,0
-sign-12 Galas,256F,sign-12-9,omitted,256,3,254.42,256,1.58,1,1,0
-sign-12 Galas,384S,sign-12-9,omitted,384,3,382.42,384,1.58,1,1,0
-sign-12 Galas,384F,sign-12-9,omitted,384,3,382.42,384,1.58,1,1,0
-sign-12 Galas,512S,sign-12-9,omitted,512,3,510.42,512,1.58,1,1,0
-sign-12 Galas,512F,sign-12-9,omitted,512,3,510.42,512,1.58,1,1,0
-sign-13 GreatWall,128s,sign-13-9,omitted,128,2,127.00,128,1.00,1,0,0
-sign-13 GreatWall,128f,sign-13-9,omitted,128,2,127.00,128,1.00,1,0,0
-sign-13 GreatWall,192s,sign-13-9,omitted,192,2,191.00,128,0.00,0,0,0
-sign-13 GreatWall,192f,sign-13-9,omitted,192,2,191.00,128,0.00,0,0,0
-sign-13 GreatWall,256s,sign-13-9,omitted,256,2,255.00,256,1.00,1,0,0
-sign-13 GreatWall,256f,sign-13-9,omitted,256,2,255.00,256,1.00,1,0,0
-sign-13 GreatWall,512s,sign-13-9,omitted,512,2,511.00,512,1.00,1,0,0
-sign-13 GreatWall,512f,sign-13-9,omitted,512,2,511.00,512,1.00,1,0,0
-sign-05 Chinith,SM4th-d3-128s-lo,sign-05-9,other unit,128,3,126.42,128,1.58,1,1,0
-sign-05 Chinith,SM4th-d3-128f-lo,sign-05-9,other unit,128,3,126.42,128,1.58,1,1,0
-sign-05 Chinith,SM4th-EM-d2-128s-lo,sign-05-9,other unit,128,2,127.00,128,1.00,1,0,0
-sign-05 Chinith,SM4th-EM-d2-128f-lo,sign-05-9,other unit,128,2,127.00,128,1.00,1,0,0
-sign-05 Chinith,SM4th-d3-128s-ti,sign-05-9,other unit,160,3,158.42,128,0.00,0,0,0
-sign-05 Chinith,SM4th-d3-128f-ti,sign-05-9,other unit,160,3,158.42,128,0.00,0,0,0
-sign-05 Chinith,SM4th-EM-d2-128s-ti,sign-05-9,other unit,160,2,159.00,128,0.00,0,0,0
-sign-05 Chinith,SM4th-EM-d2-128f-ti,sign-05-9,other unit,160,2,159.00,128,0.00,0,0,0
-sign-05 Chinith,uBlockith-d3-256s,sign-05-9,other unit,256,3,254.42,256,1.58,1,1,0
-sign-05 Chinith,uBlockith-d3-256f,sign-05-9,other unit,256,3,254.42,256,1.58,1,1,0
-sign-05 Chinith,uBlockith-EM-d3-256s,sign-05-9,other unit,256,3,254.42,256,1.58,1,1,0
-sign-05 Chinith,uBlockith-EM-d3-256f,sign-05-9,other unit,256,3,254.42,256,1.58,1,1,0
-sign-05 Chinith,Vistrutith-d3-512s,sign-05-9,other unit,512,3,510.42,512,1.58,1,1,0
-sign-05 Chinith,Vistrutith-d3-512f,sign-05-9,other unit,512,3,510.42,512,1.58,1,1,0
-sign-28 SYDO,160s,sign-28-1,not enforced,160,4,158.00,128,0.00,0,0,0
-sign-28 SYDO,160f,sign-28-1,not enforced,160,4,158.00,128,0.00,0,0,0
-sign-28 SYDO,256s,sign-28-1,not enforced,256,4,254.00,256,2.00,1,1,0
-sign-28 SYDO,256f,sign-28-1,not enforced,256,4,254.00,256,2.00,1,1,0
-sign-28 SYDO,512s,sign-28-1,not enforced,512,4,510.00,512,2.00,1,1,0
-sign-28 SYDO,512f,sign-28-1,not enforced,512,4,510.00,512,2.00,1,1,0
-sign-24 Sigurd (regularity),128,sign-24-8,auxiliary check,160,6,157.42,128,0.00,0,0,0
-sign-24 Sigurd (regularity),256,sign-24-8,auxiliary check,256,6,253.42,256,2.58,1,1,0
-sign-24 Sigurd (regularity),512,sign-24-8,auxiliary check,512,6,509.42,512,2.58,1,1,0
+candidate,set,ngcc_entry,loss_mode,claim_type,checked_bits_b,degree_d,log2_cost_hash_calls,ngcc_target_bits,shortfall_bits,below_hash_calls,below_mean_key_search,below_c_eq_d
+sign-21 ReSolveD-alpha,160s,sign-21-9,"omitted",soundness stated,160,2,159.00,128,0.00,0,0,0
+sign-21 ReSolveD-alpha,160f,sign-21-9,"omitted",soundness stated,160,2,159.00,128,0.00,0,0,0
+sign-21 ReSolveD-alpha,256s,sign-21-9,"omitted",soundness stated,256,2,255.00,256,1.00,1,0,0
+sign-21 ReSolveD-alpha,256f,sign-21-9,"omitted",soundness stated,256,2,255.00,256,1.00,1,0,0
+sign-21 ReSolveD-alpha,384s,sign-21-9,"omitted",soundness stated,384,2,383.00,384,1.00,1,0,0
+sign-21 ReSolveD-alpha,384f,sign-21-9,"omitted",soundness stated,384,2,383.00,384,1.00,1,0,0
+sign-21 ReSolveD-alpha,512s,sign-21-9,"omitted",soundness stated,512,2,511.00,512,1.00,1,0,0
+sign-21 ReSolveD-alpha,512f,sign-21-9,"omitted",soundness stated,512,2,511.00,512,1.00,1,0,0
+sign-14 Lynxer,160s,sign-14-9,"omitted",soundness stated,160,2,159.00,128,0.00,0,0,0
+sign-14 Lynxer,160f,sign-14-9,"omitted",soundness stated,160,2,159.00,128,0.00,0,0,0
+sign-14 Lynxer,256s,sign-14-9,"omitted",soundness stated,256,2,255.00,256,1.00,1,0,0
+sign-14 Lynxer,256f,sign-14-9,"omitted",soundness stated,256,2,255.00,256,1.00,1,0,0
+sign-14 Lynxer,384s,sign-14-9,"omitted",soundness stated,384,2,383.00,384,1.00,1,0,0
+sign-14 Lynxer,384f,sign-14-9,"omitted",soundness stated,384,2,383.00,384,1.00,1,0,0
+sign-14 Lynxer,512s,sign-14-9,"omitted",soundness stated,512,2,511.00,512,1.00,1,0,0
+sign-14 Lynxer,512f,sign-14-9,"omitted",soundness stated,512,2,511.00,512,1.00,1,0,0
+sign-12 Galas,160S,sign-12-9,"omitted",soundness proved,160,3,158.42,128,0.00,0,0,0
+sign-12 Galas,160F,sign-12-9,"omitted",soundness proved,160,3,158.42,128,0.00,0,0,0
+sign-12 Galas,256S,sign-12-9,"omitted",soundness proved,256,3,254.42,256,1.58,1,1,0
+sign-12 Galas,256F,sign-12-9,"omitted",soundness proved,256,3,254.42,256,1.58,1,1,0
+sign-12 Galas,384S,sign-12-9,"omitted",soundness proved,384,3,382.42,384,1.58,1,1,0
+sign-12 Galas,384F,sign-12-9,"omitted",soundness proved,384,3,382.42,384,1.58,1,1,0
+sign-12 Galas,512S,sign-12-9,"omitted",soundness proved,512,3,510.42,512,1.58,1,1,0
+sign-12 Galas,512F,sign-12-9,"omitted",soundness proved,512,3,510.42,512,1.58,1,1,0
+sign-13 GreatWall,128s,sign-13-9,"omitted",soundness stated,128,2,127.00,128,1.00,1,0,0
+sign-13 GreatWall,128f,sign-13-9,"omitted",soundness stated,128,2,127.00,128,1.00,1,0,0
+sign-13 GreatWall,192s,sign-13-9,"omitted",soundness stated,192,2,191.00,128,0.00,0,0,0
+sign-13 GreatWall,192f,sign-13-9,"omitted",soundness stated,192,2,191.00,128,0.00,0,0,0
+sign-13 GreatWall,256s,sign-13-9,"omitted",soundness stated,256,2,255.00,256,1.00,1,0,0
+sign-13 GreatWall,256f,sign-13-9,"omitted",soundness stated,256,2,255.00,256,1.00,1,0,0
+sign-13 GreatWall,512s,sign-13-9,"omitted",soundness stated,512,2,511.00,512,1.00,1,0,0
+sign-13 GreatWall,512f,sign-13-9,"omitted",soundness stated,512,2,511.00,512,1.00,1,0,0
+sign-05 Chinith,SM4th-d3-128s-lo,sign-05-9,"priced, kept",work,128,3,126.42,128,1.58,1,1,0
+sign-05 Chinith,SM4th-d3-128f-lo,sign-05-9,"priced, kept",work,128,3,126.42,128,1.58,1,1,0
+sign-05 Chinith,SM4th-EM-d2-128s-lo,sign-05-9,"priced, kept",work,128,2,127.00,128,1.00,1,0,0
+sign-05 Chinith,SM4th-EM-d2-128f-lo,sign-05-9,"priced, kept",work,128,2,127.00,128,1.00,1,0,0
+sign-05 Chinith,SM4th-d3-128s-ti,sign-05-9,"priced, kept",work,160,3,158.42,128,0.00,0,0,0
+sign-05 Chinith,SM4th-d3-128f-ti,sign-05-9,"priced, kept",work,160,3,158.42,128,0.00,0,0,0
+sign-05 Chinith,SM4th-EM-d2-128s-ti,sign-05-9,"priced, kept",work,160,2,159.00,128,0.00,0,0,0
+sign-05 Chinith,SM4th-EM-d2-128f-ti,sign-05-9,"priced, kept",work,160,2,159.00,128,0.00,0,0,0
+sign-05 Chinith,uBlockith-d3-256s,sign-05-9,"priced, kept",work,256,3,254.42,256,1.58,1,1,0
+sign-05 Chinith,uBlockith-d3-256f,sign-05-9,"priced, kept",work,256,3,254.42,256,1.58,1,1,0
+sign-05 Chinith,uBlockith-EM-d3-256s,sign-05-9,"priced, kept",work,256,3,254.42,256,1.58,1,1,0
+sign-05 Chinith,uBlockith-EM-d3-256f,sign-05-9,"priced, kept",work,256,3,254.42,256,1.58,1,1,0
+sign-05 Chinith,Vistrutith-d3-512s,sign-05-9,"priced, kept",work,512,3,510.42,512,1.58,1,1,0
+sign-05 Chinith,Vistrutith-d3-512f,sign-05-9,"priced, kept",work,512,3,510.42,512,1.58,1,1,0
+sign-28 SYDO,160s,sign-28-1,"not enforced",soundness stated,160,4,158.00,128,0.00,0,0,0
+sign-28 SYDO,160f,sign-28-1,"not enforced",soundness stated,160,4,158.00,128,0.00,0,0,0
+sign-28 SYDO,256s,sign-28-1,"not enforced",soundness stated,256,4,254.00,256,2.00,1,1,0
+sign-28 SYDO,256f,sign-28-1,"not enforced",soundness stated,256,4,254.00,256,2.00,1,1,0
+sign-28 SYDO,512s,sign-28-1,"not enforced",soundness stated,512,4,510.00,512,2.00,1,1,0
+sign-28 SYDO,512f,sign-28-1,"not enforced",soundness stated,512,4,510.00,512,2.00,1,1,0
+sign-24 Sigurd (regularity),128,sign-24-8,"auxiliary check",soundness proved,160,6,157.42,128,0.00,0,0,0
+sign-24 Sigurd (regularity),256,sign-24-8,"auxiliary check",soundness proved,256,6,253.42,256,2.58,1,1,0
+sign-24 Sigurd (regularity),512,sign-24-8,"auxiliary check",soundness proved,512,6,509.42,512,2.58,1,1,0

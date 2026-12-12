@@ -12,8 +12,10 @@ the grinding check. Then we evaluated the cost 2^b / d with
 A parameter set is counted as below target when 2^b / d hash calls is less
 than 2^lambda, with lambda the NGCC target that the ngcc.dev evaluation applies.
 `budget.py` also counts two other conventions: the mean of key search,
-2^(lambda-1), and a per-trial cost of c = d units. All three are columns of
-[../data/sets.csv](../data/sets.csv).
+2^(lambda-1), and a per-trial cost of c = d units (an identity: no set is
+below, by construction). All three are columns of
+[../data/sets.csv](../data/sets.csv), with the claim type of each candidate
+(soundness stated, soundness proved, or work) as classified in the paper.
 
 ## Who ran what
 

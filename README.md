@@ -1,49 +1,48 @@
 # Challenge budgets of VOLE-in-the-head signatures
 
-Artifact for the paper "The Missing log2 d: Challenge Budgets of
-VOLE-in-the-Head Signatures and the Accounting of Security Levels" by
-Bhabani Sankar Das (Cryptology ePrint Archive, Paper 2026/XXXX).
+Artifact for the paper "Where the log2 d Goes: Soundness Claims, Work Claims
+and the Challenge Budgets of VOLE-in-the-Head Signatures" by Bhabani Sankar
+Das (Cryptology ePrint Archive, Paper 2026/XXXX).
 
 **In one paragraph.** A VOLE-in-the-head signature ends with a Fiat-Shamir
 challenge that does two jobs: it selects the opened commitments, and it is
 the point where the verifier evaluates a degree-d polynomial check. A prover
 with a false witness can choose its proof so that the check passes at d
-challenge values of its choice, which makes a forgery cost 2^b / d hash
-calls when the verifier checks b challenge bits. FAEST sets b = lambda,
-prints the loss, and accepts it because a hash call costs more than one
-evaluation of its one-way function. Seven signature candidates in the NGCC
-programme end up with b = lambda. When the forgery is counted in hash calls,
-as the independent ngcc.dev evaluation counts it, 40 of their 55 parameter
-sets fall 1 to 2.58 bits below target. When each trial is charged d or more
-units, none does. The paper classifies how the term is lost, lists the
-unaffected candidates, and argues that a parameter rule must name its
-accounting convention.
+challenge values of its choice, so each hash query succeeds with probability
+d / 2^b when the verifier enforces b challenge bits; the paper proves that
+no forger does better. FAEST sets b = lambda and accepts the loss because a
+hash call costs more than one evaluation of its one-way function. That is a
+work claim. Seven signature candidates in the NGCC programme end up with
+b = lambda. Six of them state or prove a soundness bound, and b = lambda
+contradicts a soundness bound in every cost model; the seventh (Chinith)
+prices the term in gates. Counted in hash calls, as the independent
+ngcc.dev evaluation counts, 40 of the 55 parameter sets fall 1 to 2.58 bits
+below target (30 of 41 without Chinith).
 
 ## Results at a glance
 
 Each ID links to its evidence card, which gives the rule, the degree, the
 cost and who ran what.
 
-| ID | Candidate | How the log2 d is lost | d | Cost at 256 | Sets below | ngcc.dev entry | How to check |
-|---|---|---|---|---|---|---|---|
-| [V1](evidence/instances.md#v1-sydo-sign-28) | SYDO (sign-28) | rule correct, not enforced in code | 4 | 2^254 | 4 of 6 | sign-28-1 | read card |
-| [V2](evidence/instances.md#v2-sigurd-sign-24) | Sigurd (sign-24) | auxiliary check of degree 6 | 6 | 2^253.42 | 2 of 3 | sign-24-8 | read card; ngcc-harness script |
-| [V3](evidence/instances.md#v3-resolved-alpha-sign-21) | ReSolveD-alpha (sign-21) | left out of the rule | 2 | 2^255 | 6 of 8 | sign-21-9 | **run it** |
-| [V4](evidence/instances.md#v4-lynxer-sign-14) | Lynxer (sign-14) | left out of the rule | 2 | 2^255 | 6 of 8 | sign-14-9 | **run it** |
-| [V5](evidence/instances.md#v5-galas-sign-12) | Galas (sign-12) | left out of the rule | 3 | 2^254.42 | 6 of 8 | sign-12-9 | **run it** |
-| [V6](evidence/instances.md#v6-greatwall-sign-13) | GreatWall (sign-13) | left out of the rule | 2 | 2^255 | 6 of 8 | sign-13-9 | **run it** |
-| [V7](evidence/instances.md#v7-chinith-family-sign-05) | Chinith family (sign-05) | accounted in gates | 3 | 2^254.42 | 10 of 14 | sign-05-9 | read card; ngcc-harness script |
-| [4 entries](evidence/immune.md) | Tins, Qing Luan, TRINE, all 160-bit sets | | | | 0 | | read list |
+| ID | Candidate | Claim type | How the log2 d is lost | d | Cost at 256 | Sets below | ngcc.dev entry | How to check |
+|---|---|---|---|---|---|---|---|---|
+| [V1](evidence/instances.md#v1-sydo-sign-28) | SYDO (sign-28) | soundness, stated | rule correct, not enforced in code | 4 | 2^254 | 4 of 6 | sign-28-1 | read card |
+| [V2](evidence/instances.md#v2-sigurd-sign-24) | Sigurd (sign-24) | soundness, proved | auxiliary check of degree 6 | 6 | 2^253.42 | 2 of 3 | sign-24-8 | read card; ngcc-harness script |
+| [V3](evidence/instances.md#v3-resolved-alpha-sign-21) | ReSolveD-alpha (sign-21) | soundness, stated | left out of the rule | 2 | 2^255 | 6 of 8 | sign-21-9 | **run it** |
+| [V4](evidence/instances.md#v4-lynxer-sign-14) | Lynxer (sign-14) | soundness, stated | left out of the rule | 2 | 2^255 | 6 of 8 | sign-14-9 | **run it** |
+| [V5](evidence/instances.md#v5-galas-sign-12) | Galas (sign-12) | soundness, proved | left out of the rule | 3 | 2^254.42 | 6 of 8 | sign-12-9 | **run it** |
+| [V6](evidence/instances.md#v6-greatwall-sign-13) | GreatWall (sign-13) | soundness, stated | left out of the rule | 2 | 2^255 | 6 of 8 | sign-13-9 | **run it** |
+| [V7](evidence/instances.md#v7-chinith-family-sign-05) | Chinith family (sign-05) | work, in gates | kept and priced | 3 | 2^254.42 | 10 of 14 | sign-05-9 | read card; ngcc-harness script |
+| [4 entries](evidence/immune.md) | Tins, Qing Luan, TRINE, all 160-bit sets | | | | | 0 | | read list |
 
-The number of sets below target depends only on the accounting convention.
-Counting hash calls against 2^lambda, 40 of 55 are below, and the shortfall
-remains under (t, eps) bit security. Against mean key search, 2^(lambda-1),
-20 are below. With each trial charged c = d units, none is. Most of these
-candidates already have cheaper breaks recorded on ngcc.dev, so this
-shortfall is rarely the binding attack. For six of the seven it is a
-property of the parameter rule; in SYDO it is in the code. The fix
-b >= lambda + ceil(log2 d_max), already proposed in sign-28-1 and sign-05-9,
-removes it under every convention.
+For a soundness claim the shortfall holds whatever a query costs. For a work
+claim it holds exactly when one trial costs less than d steps of the
+reference attack; under (t, eps) bit security this does not depend on the
+number of queries. Against mean key search, 2^(lambda-1), 20 of 55 sets are
+below in hash calls. Most of these candidates already have cheaper breaks
+recorded on ngcc.dev, so this shortfall is rarely the binding attack. The
+fix b >= lambda + ceil(log2 d_max), proposed in sign-28-1 and sign-05-9,
+restores both kinds of claim for this term.
 
 ## Reproduce
 
@@ -111,7 +110,7 @@ The full write-up is published as
 ```bibtex
 @misc{cryptoeprint:2026/XXXX,
       author = {Bhabani Sankar Das},
-      title = {The Missing $\log_2 d$: Challenge Budgets of {VOLE}-in-the-Head Signatures and the Accounting of Security Levels},
+      title = {Where the $\log_2 d$ Goes: Soundness Claims, Work Claims and the Challenge Budgets of {VOLE}-in-the-Head Signatures},
       howpublished = {Cryptology {ePrint} Archive, Paper 2026/XXXX},
       year = {2026},
       url = {https://eprint.iacr.org/2026/XXXX}

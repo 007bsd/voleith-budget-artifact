@@ -6,13 +6,13 @@ signatures. Python 3 standard library only.
 Part 1: per parameter set, the bits that decide the final Fiat-Shamir challenge
         (Sum k decoded index bits + w_grind checked zero bits), the degree d of the
         check evaluated at that challenge, and the resulting generic forgery cost
-        2^(Sum k + w) / d in final-challenge hash calls, against the claimed level.
+        2^(Sum k + w) / d in final-challenge hash calls, against the NGCC target.
 Part 2: the same cost when one trial costs c units of the level's own unit:
         the shortfall disappears once log2(c) >= log2(d) - margin.
 Part 3: toy check over GF(65537): a degree-d identity whose d lower coefficients
         the prover fixes before the challenge accepts exactly the d planted values.
 
-Claim = the NGCC target as the ngcc.dev evaluation applies it (GreatWall-192 sets: 128).
+Target = the NGCC target as the ngcc.dev evaluation applies it (GreatWall-192 sets: 128).
 Parameter values are the shipped constants of the frozen round-1 packages
 (ngcc-harness, commit 3fbf5a27), as listed in the ngcc.dev entries cited in the
 paper. SYDO is entered with its enforced challenge size (sign-28-1).
@@ -65,28 +65,28 @@ def rows():
         for (n, bits, d, claim) in sets:
             yield cand, n, bits, d, claim
 
-ENTRY = {  # candidate: (ngcc.dev entry, loss mode as classified in the paper)
-    'sign-28 SYDO': ('sign-28-1', 'not enforced'),
-    'sign-24 Sigurd (regularity)': ('sign-24-8', 'auxiliary check'),
-    'sign-21 ReSolveD-alpha': ('sign-21-9', 'omitted'),
-    'sign-14 Lynxer': ('sign-14-9', 'omitted'),
-    'sign-12 Galas': ('sign-12-9', 'omitted'),
-    'sign-13 GreatWall': ('sign-13-9', 'omitted'),
-    'sign-05 Chinith': ('sign-05-9', 'other unit'),
+ENTRY = {  # candidate: (ngcc.dev entry, how the term is lost, claim type), as in the paper
+    'sign-28 SYDO': ('sign-28-1', 'not enforced', 'soundness stated'),
+    'sign-24 Sigurd (regularity)': ('sign-24-8', 'auxiliary check', 'soundness proved'),
+    'sign-21 ReSolveD-alpha': ('sign-21-9', 'omitted', 'soundness stated'),
+    'sign-14 Lynxer': ('sign-14-9', 'omitted', 'soundness stated'),
+    'sign-12 Galas': ('sign-12-9', 'omitted', 'soundness proved'),
+    'sign-13 GreatWall': ('sign-13-9', 'omitted', 'soundness stated'),
+    'sign-05 Chinith': ('sign-05-9', 'priced, kept', 'work'),
 }
 
 def csv():
-    print('candidate,set,ngcc_entry,loss_mode,checked_bits_b,degree_d,log2_cost_hash_calls,'
+    print('candidate,set,ngcc_entry,loss_mode,claim_type,checked_bits_b,degree_d,log2_cost_hash_calls,'
           'ngcc_target_bits,shortfall_bits,below_hash_calls,below_mean_key_search,below_c_eq_d')
     for cand, n, bits, d, claim in rows():
         cost = bits - math.log2(d)
-        e, mode = ENTRY[cand]
-        print('%s,%s,%s,%s,%d,%d,%.2f,%d,%.2f,%d,%d,%d' % (cand, n, e, mode, bits, d, cost, claim,
+        e, mode, kind = ENTRY[cand]
+        print('%s,%s,%s,"%s",%s,%d,%d,%.2f,%d,%.2f,%d,%d,%d' % (cand, n, e, mode, kind, bits, d, cost, claim,
               max(0.0, claim - cost), cost < claim, cost < claim - 1, bits < claim))
 
 def main():
     print('Part 1: generic forgery cost in final-challenge hash calls')
-    print('candidate | set | challenge bits | d | log2 cost | claim | shortfall')
+    print('candidate | set | challenge bits | d | log2 cost | NGCC target | shortfall')
     below = total = 0
     for cand, n, bits, d, claim in rows():
         cost = bits - math.log2(d); total += 1
@@ -94,7 +94,7 @@ def main():
         below += short > 0
         print('%s | %s | %d | %d | %.2f | %d | %s' % (cand, n, bits, d, cost, claim,
               '%.2f bits' % short if short > 0 else 'none'))
-    print('sets below their claimed level: %d of %d' % (below, total))
+    print('sets below the NGCC target: %d of %d' % (below, total))
 
     print('\nPart 1b: the same sets under three accounting conventions')
     worst = mean = 0
@@ -105,7 +105,7 @@ def main():
     print('worst-case hash calls (level = 2^lambda): %d of %d below' % (worst, total))
     print('mean hash calls (level = mean key search 2^(lambda-1)): %d of %d below' % (mean, total))
     unit = sum(bits < claim for cand, n, bits, d, claim in rows())   # c*2^b/d units with c = d
-    print('each trial charged c = d units: %d of %d below (cost 2^b units, b >= claim by construction)' % (unit, total))
+    print('each trial charged c = d units: %d of %d below (an identity: cost 2^b units, b >= target)' % (unit, total))
 
     print('\nPart 2: cost per trial c (in units of the level) needed to close the shortfall')
     for d in (2, 3, 4, 6):

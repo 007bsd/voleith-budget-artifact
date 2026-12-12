@@ -1,5 +1,5 @@
 Part 1: generic forgery cost in final-challenge hash calls
-candidate | set | challenge bits | d | log2 cost | claim | shortfall
+candidate | set | challenge bits | d | log2 cost | NGCC target | shortfall
 sign-21 ReSolveD-alpha | 160s | 160 | 2 | 159.00 | 128 | none
 sign-21 ReSolveD-alpha | 160f | 160 | 2 | 159.00 | 128 | none
 sign-21 ReSolveD-alpha | 256s | 256 | 2 | 255.00 | 256 | 1.00 bits
@@ -55,12 +55,12 @@ sign-28 SYDO | 512f | 512 | 4 | 510.00 | 512 | 2.00 bits
 sign-24 Sigurd (regularity) | 128 | 160 | 6 | 157.42 | 128 | none
 sign-24 Sigurd (regularity) | 256 | 256 | 6 | 253.42 | 256 | 2.58 bits
 sign-24 Sigurd (regularity) | 512 | 512 | 6 | 509.42 | 512 | 2.58 bits
-sets below their claimed level: 40 of 55
+sets below the NGCC target: 40 of 55
 
 Part 1b: the same sets under three accounting conventions
 worst-case hash calls (level = 2^lambda): 40 of 55 below
 mean hash calls (level = mean key search 2^(lambda-1)): 20 of 55 below
-each trial charged c = d units: 0 of 55 below (cost 2^b units, b >= claim by construction)
+each trial charged c = d units: 0 of 55 below (an identity: cost 2^b units, b >= target)
 
 Part 2: cost per trial c (in units of the level) needed to close the shortfall
 d = 2, challenge bits = lambda: closed iff c >= 2 (log2 c >= 1.00)
