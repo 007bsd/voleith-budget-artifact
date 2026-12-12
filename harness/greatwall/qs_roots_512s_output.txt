@@ -1,0 +1,15 @@
+GreatWall-512 (w_grind=0): Delta bits=512, +w=512, QS proof=64 B (one coefficient), WITNESS_BITS=1056
+control honest witness: identity holds at 64/64 random admissible Delta
+control false witness, honest prover output: identity holds at 0/64 random admissible Delta
+planted (a~, b~*) with false witness: identity holds at z1=1 z2=1, at 0/256 other random admissible Delta
+negative control (perturbed a~, one root): z1=1 z2=0
+D 37c7de323eca45a6d9d031ed8905c44cf3eac61fa9a98fd3b94f77ae865c362568c094ee43af36941133d59befc7a5e5560344b35bb47086cfb6049676c0a9e1
+g d301262859cd9d4293e238168f64ac556ce039e0e0de82b2bf3799fa61380f86f0a1dbbbee714c97a03cbb8429b27cdf287fedc0ae6230f146760ec013d54730
+D d01232a8a3967d329a88b97ae95a96ccf7bb1e62eba50b015ba2ea8737e1f3e5db44bbcf9e60065cf0c0e9f055e721b9036367beb7785e51983594740d2b7219
+g e322c95176cf4104fda3372e332f28913d3b2a649fdcf3e3f3b8c568a229744c91f3dfcea7690b42cf42e5fed2fdef13883175cc88f6a86f0ecd5c96978216e4
+D 16292e0c6044a456982db5169fc4a1d3039feaa81e7e3a78b086d74d22f21ee05daef1e1dbc11965cae99c5a45ddba086b775bb5eb76a15cc3adc53dbf473763
+g 2b126b3a413ae99bbcce77938377d9fa00aaf19f958ce41c2572813287ad64159807189176ea2cca218f649cc15258e4a076735bf16d303d65cc6c1f9128944c
+D dccfcc0e02eedd0ff9eb4bd94484f27ee4246cc36349aaaf02cd033a3a139f649ccc36f3fc60e1be2926097e632e1c7f9c34c29d6ff7be98ce57bb3a3c21510d
+g 5cda1777b29e6433cc4311284300a537c1e6ffb38a36d492570e4f27f9db53eb24ceb5fb39fffa166f79d5223ada3e9b4bcbd5641cf06350db560d41524e0548
+RESULT: two accepting Delta values for a false witness, d=2 (as T3 predicts)
+rc=0

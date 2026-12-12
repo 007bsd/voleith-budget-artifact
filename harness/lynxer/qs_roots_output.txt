@@ -1,0 +1,5 @@
+Lynxer-256S: csp=256 tau=22 w_grind=12 k=12 tau1=2 => Delta bits=244, +w=256, d=2
+control honest witness: identity holds at 64/64 random admissible Delta
+control false witness, honest prover output: identity holds at 0/64 random Delta
+planted (a1, a0*) with false witness: identity holds at z1=1 z2=1, at 0/4096 other random admissible Delta
+RESULT: two accepting Delta values for a false witness, as T3 predicts (d=2)

@@ -1,0 +1,14 @@
+GreatWall-256 (w_grind=6): Delta bits=250, +w=256, QS proof=32 B (one coefficient), WITNESS_BITS=528
+control honest witness: identity holds at 64/64 random admissible Delta
+control false witness, honest prover output: identity holds at 0/64 random admissible Delta
+planted (a~, b~*) with false witness: identity holds at z1=1 z2=1, at 0/4096 other random admissible Delta
+negative control (perturbed a~, one root): z1=1 z2=0
+D 3fb9c55d5b0160b00814a5151b2c47a1a2e17dc071a02aa8dc75f2f77b2eb703
+g a41d81318b481f56a763bd0ff6c91e5ddfb54eb118fb05bfdd591d8754d1a168
+D 0c73fc3f7ae9f2f412a3b10aeb39b74311e525f80e52f67610a72ce9fb2a8703
+g eb7f27e506b7dd6901296877cfff5b86ef77faaf38d6f9d91ba95c13986db230
+D eb37783af1207517347a3aff5518d840ab05ada4b89cbf969acc82d7ba020702
+g 0dc80d5482b382b2840bc7845f34b56d8e3226abdffe83646a73a8eaed8e8f0a
+D 617e98a8e868932e4d3f3318b7908011941983c5c3cda3d2212eaa36e2d27c01
+g 97e45106bb1f6a29c7811fa422e8c2a4ae616fadaaf5add091dae5f200ef8e27
+RESULT: two accepting Delta values for a false witness, d=2 (as T3 predicts)

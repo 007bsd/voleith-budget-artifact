@@ -1,0 +1,75 @@
+Part 1: generic forgery cost in final-challenge hash calls
+candidate | set | challenge bits | d | log2 cost | claim | shortfall
+sign-21 ReSolveD-alpha | 160s | 160 | 2 | 159.00 | 128 | none
+sign-21 ReSolveD-alpha | 160f | 160 | 2 | 159.00 | 128 | none
+sign-21 ReSolveD-alpha | 256s | 256 | 2 | 255.00 | 256 | 1.00 bits
+sign-21 ReSolveD-alpha | 256f | 256 | 2 | 255.00 | 256 | 1.00 bits
+sign-21 ReSolveD-alpha | 384s | 384 | 2 | 383.00 | 384 | 1.00 bits
+sign-21 ReSolveD-alpha | 384f | 384 | 2 | 383.00 | 384 | 1.00 bits
+sign-21 ReSolveD-alpha | 512s | 512 | 2 | 511.00 | 512 | 1.00 bits
+sign-21 ReSolveD-alpha | 512f | 512 | 2 | 511.00 | 512 | 1.00 bits
+sign-14 Lynxer | 160s | 160 | 2 | 159.00 | 128 | none
+sign-14 Lynxer | 160f | 160 | 2 | 159.00 | 128 | none
+sign-14 Lynxer | 256s | 256 | 2 | 255.00 | 256 | 1.00 bits
+sign-14 Lynxer | 256f | 256 | 2 | 255.00 | 256 | 1.00 bits
+sign-14 Lynxer | 384s | 384 | 2 | 383.00 | 384 | 1.00 bits
+sign-14 Lynxer | 384f | 384 | 2 | 383.00 | 384 | 1.00 bits
+sign-14 Lynxer | 512s | 512 | 2 | 511.00 | 512 | 1.00 bits
+sign-14 Lynxer | 512f | 512 | 2 | 511.00 | 512 | 1.00 bits
+sign-12 Galas | 160S | 160 | 3 | 158.42 | 128 | none
+sign-12 Galas | 160F | 160 | 3 | 158.42 | 128 | none
+sign-12 Galas | 256S | 256 | 3 | 254.42 | 256 | 1.58 bits
+sign-12 Galas | 256F | 256 | 3 | 254.42 | 256 | 1.58 bits
+sign-12 Galas | 384S | 384 | 3 | 382.42 | 384 | 1.58 bits
+sign-12 Galas | 384F | 384 | 3 | 382.42 | 384 | 1.58 bits
+sign-12 Galas | 512S | 512 | 3 | 510.42 | 512 | 1.58 bits
+sign-12 Galas | 512F | 512 | 3 | 510.42 | 512 | 1.58 bits
+sign-13 GreatWall | 128s | 128 | 2 | 127.00 | 128 | 1.00 bits
+sign-13 GreatWall | 128f | 128 | 2 | 127.00 | 128 | 1.00 bits
+sign-13 GreatWall | 192s | 192 | 2 | 191.00 | 128 | none
+sign-13 GreatWall | 192f | 192 | 2 | 191.00 | 128 | none
+sign-13 GreatWall | 256s | 256 | 2 | 255.00 | 256 | 1.00 bits
+sign-13 GreatWall | 256f | 256 | 2 | 255.00 | 256 | 1.00 bits
+sign-13 GreatWall | 512s | 512 | 2 | 511.00 | 512 | 1.00 bits
+sign-13 GreatWall | 512f | 512 | 2 | 511.00 | 512 | 1.00 bits
+sign-05 Chinith | SM4th-d3-128s-lo | 128 | 3 | 126.42 | 128 | 1.58 bits
+sign-05 Chinith | SM4th-d3-128f-lo | 128 | 3 | 126.42 | 128 | 1.58 bits
+sign-05 Chinith | SM4th-EM-d2-128s-lo | 128 | 2 | 127.00 | 128 | 1.00 bits
+sign-05 Chinith | SM4th-EM-d2-128f-lo | 128 | 2 | 127.00 | 128 | 1.00 bits
+sign-05 Chinith | SM4th-d3-128s-ti | 160 | 3 | 158.42 | 128 | none
+sign-05 Chinith | SM4th-d3-128f-ti | 160 | 3 | 158.42 | 128 | none
+sign-05 Chinith | SM4th-EM-d2-128s-ti | 160 | 2 | 159.00 | 128 | none
+sign-05 Chinith | SM4th-EM-d2-128f-ti | 160 | 2 | 159.00 | 128 | none
+sign-05 Chinith | uBlockith-d3-256s | 256 | 3 | 254.42 | 256 | 1.58 bits
+sign-05 Chinith | uBlockith-d3-256f | 256 | 3 | 254.42 | 256 | 1.58 bits
+sign-05 Chinith | uBlockith-EM-d3-256s | 256 | 3 | 254.42 | 256 | 1.58 bits
+sign-05 Chinith | uBlockith-EM-d3-256f | 256 | 3 | 254.42 | 256 | 1.58 bits
+sign-05 Chinith | Vistrutith-d3-512s | 512 | 3 | 510.42 | 512 | 1.58 bits
+sign-05 Chinith | Vistrutith-d3-512f | 512 | 3 | 510.42 | 512 | 1.58 bits
+sign-28 SYDO | 160s | 160 | 4 | 158.00 | 128 | none
+sign-28 SYDO | 160f | 160 | 4 | 158.00 | 128 | none
+sign-28 SYDO | 256s | 256 | 4 | 254.00 | 256 | 2.00 bits
+sign-28 SYDO | 256f | 256 | 4 | 254.00 | 256 | 2.00 bits
+sign-28 SYDO | 512s | 512 | 4 | 510.00 | 512 | 2.00 bits
+sign-28 SYDO | 512f | 512 | 4 | 510.00 | 512 | 2.00 bits
+sign-24 Sigurd (regularity) | 128 | 160 | 6 | 157.42 | 128 | none
+sign-24 Sigurd (regularity) | 256 | 256 | 6 | 253.42 | 256 | 2.58 bits
+sign-24 Sigurd (regularity) | 512 | 512 | 6 | 509.42 | 512 | 2.58 bits
+sets below their claimed level: 40 of 55
+
+Part 1b: the same sets under three accounting conventions
+worst-case hash calls (level = 2^lambda): 40 of 55 below
+mean hash calls (level = mean key search 2^(lambda-1)): 20 of 55 below
+each trial charged c = d units: 0 of 55 below (cost 2^b units, b >= claim by construction)
+
+Part 2: cost per trial c (in units of the level) needed to close the shortfall
+d = 2, challenge bits = lambda: closed iff c >= 2 (log2 c >= 1.00)
+d = 3, challenge bits = lambda: closed iff c >= 3 (log2 c >= 1.58)
+d = 4, challenge bits = lambda: closed iff c >= 4 (log2 c >= 2.00)
+d = 6, challenge bits = lambda: closed iff c >= 6 (log2 c >= 2.58)
+
+Part 3: toy root planting over GF(65537)
+d = 2: accepting challenges with planted coefficients = 2 (planted set matches: True); without planting (lower coefficients left as committed) = 0
+d = 3: accepting challenges with planted coefficients = 3 (planted set matches: True); without planting (lower coefficients left as committed) = 1
+d = 4: accepting challenges with planted coefficients = 4 (planted set matches: True); without planting (lower coefficients left as committed) = 2
+d = 6: accepting challenges with planted coefficients = 6 (planted set matches: True); without planting (lower coefficients left as committed) = 1

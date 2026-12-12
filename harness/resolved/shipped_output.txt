@@ -1,0 +1,24 @@
+RESOLVED_ALPHA_160S csp=160 tau=14 w=6 k=12 tau1=0 tau0=14 sum_k=154 | decoded_bits=154 forced_zero=6 overlap=0 free=0 | qs_degree=2
+  plant(shipped GF(2^160)): root z1 accepted=1 root z2 accepted=1 (both pass shipped check_challenge_3=1) | unplanted z3=0 | random admissible Delta accepted 0/200000
+  neg-control degree-1 (E=0): planted z1 accepted=1, second value z2 accepted=0
+RESOLVED_ALPHA_160F csp=160 tau=21 w=8 k=8 tau1=5 tau0=16 sum_k=152 | decoded_bits=152 forced_zero=8 overlap=0 free=0 | qs_degree=2
+  plant(shipped GF(2^160)): root z1 accepted=1 root z2 accepted=1 (both pass shipped check_challenge_3=1) | unplanted z3=0 | random admissible Delta accepted 0/200000
+  neg-control degree-1 (E=0): planted z1 accepted=1, second value z2 accepted=0
+RESOLVED_ALPHA_256S csp=256 tau=22 w=12 k=12 tau1=2 tau0=20 sum_k=244 | decoded_bits=244 forced_zero=12 overlap=0 free=0 | qs_degree=2
+  plant(shipped GF(2^256)): root z1 accepted=1 root z2 accepted=1 (both pass shipped check_challenge_3=1) | unplanted z3=0 | random admissible Delta accepted 0/200000
+  neg-control degree-1 (E=0): planted z1 accepted=1, second value z2 accepted=0
+RESOLVED_ALPHA_256F csp=256 tau=35 w=8 k=8 tau1=3 tau0=32 sum_k=248 | decoded_bits=248 forced_zero=8 overlap=0 free=0 | qs_degree=2
+  plant(shipped GF(2^256)): root z1 accepted=1 root z2 accepted=1 (both pass shipped check_challenge_3=1) | unplanted z3=0 | random admissible Delta accepted 0/200000
+  neg-control degree-1 (E=0): planted z1 accepted=1, second value z2 accepted=0
+RESOLVED_ALPHA_384S csp=384 tau=34 w=10 k=12 tau1=0 tau0=34 sum_k=374 | decoded_bits=374 forced_zero=10 overlap=0 free=0 | qs_degree=2
+  plant(shipped GF(2^384)): root z1 accepted=1 root z2 accepted=1 (both pass shipped check_challenge_3=1) | unplanted z3=0 | random admissible Delta accepted 0/200000
+  neg-control degree-1 (E=0): planted z1 accepted=1, second value z2 accepted=0
+RESOLVED_ALPHA_384F csp=384 tau=53 w=9 k=8 tau1=4 tau0=49 sum_k=375 | decoded_bits=375 forced_zero=9 overlap=0 free=0 | qs_degree=2
+  plant(shipped GF(2^384)): root z1 accepted=1 root z2 accepted=1 (both pass shipped check_challenge_3=1) | unplanted z3=0 | random admissible Delta accepted 0/200000
+  neg-control degree-1 (E=0): planted z1 accepted=1, second value z2 accepted=0
+RESOLVED_ALPHA_512S csp=512 tau=46 w=6 k=12 tau1=0 tau0=46 sum_k=506 | decoded_bits=506 forced_zero=6 overlap=0 free=0 | qs_degree=2
+  plant(shipped GF(2^512)): root z1 accepted=1 root z2 accepted=1 (both pass shipped check_challenge_3=1) | unplanted z3=0 | random admissible Delta accepted 0/200000
+  neg-control degree-1 (E=0): planted z1 accepted=1, second value z2 accepted=0
+RESOLVED_ALPHA_512F csp=512 tau=72 w=8 k=8 tau1=0 tau0=72 sum_k=504 | decoded_bits=504 forced_zero=8 overlap=0 free=0 | qs_degree=2
+  plant(shipped GF(2^512)): root z1 accepted=1 root z2 accepted=1 (both pass shipped check_challenge_3=1) | unplanted z3=0 | random admissible Delta accepted 0/200000
+  neg-control degree-1 (E=0): planted z1 accepted=1, second value z2 accepted=0

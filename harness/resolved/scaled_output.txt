@@ -1,0 +1,16 @@
+w=0: planted degree-2 -> accepting Delta per instance avg 2.00 (max 2); degree-1 control avg 1.00 | per-hash success = 2^-w * n/2^(m-w) = 2/2^16 -> work 2^15 vs 2^16 target
+w=4: planted degree-2 -> accepting Delta per instance avg 2.00 (max 2); degree-1 control avg 1.00 | per-hash success = 2^-w * n/2^(m-w) = 2/2^16 -> work 2^15 vs 2^16 target
+w=6: planted degree-2 -> accepting Delta per instance avg 2.00 (max 2); degree-1 control avg 1.00 | per-hash success = 2^-w * n/2^(m-w) = 2/2^16 -> work 2^15 vs 2^16 target
+set | lambda | Delta bits (lambda-w) | w | per-hash success | forgery hash calls | NGCC target | gap | SYDO rule sum_k+w >= lambda+log2 d
+160s | 160 | 154 | 6 | 2^-159 | 2^159 | 128 | none | 160 >= 161: False
+160f | 160 | 152 | 8 | 2^-159 | 2^159 | 128 | none | 160 >= 161: False
+256s | 256 | 244 | 12 | 2^-255 | 2^255 | 256 | 1 bit | 256 >= 257: False
+256f | 256 | 248 | 8 | 2^-255 | 2^255 | 256 | 1 bit | 256 >= 257: False
+384s | 384 | 374 | 10 | 2^-383 | 2^383 | 384 | 1 bit | 384 >= 385: False
+384f | 384 | 375 | 9 | 2^-383 | 2^383 | 384 | 1 bit | 384 >= 385: False
+512s | 512 | 506 | 6 | 2^-511 | 2^511 | 512 | 1 bit | 512 >= 513: False
+512f | 512 | 504 | 8 | 2^-511 | 2^511 | 512 | 1 bit | 512 >= 513: False
+gate model (spec Sec. 5.2 unit, Keccak-f[1600] taken as 2^17.5..2^19 bit-ops per trial):
+  256: forgery 2^272.5..2^274.0 vs target 2^274.4
+  384: forgery 2^400.5..2^402.0 vs target 2^403.7
+  512: forgery 2^528.5..2^530.0 vs target 2^532.7
